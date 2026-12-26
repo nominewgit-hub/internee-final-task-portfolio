@@ -100,7 +100,7 @@ function Carousel() {
       {/* Soft glow behind the slide */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cobalt/20 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand/20 blur-3xl"
       />
 
       <div aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true" className="relative">
@@ -112,7 +112,7 @@ function Carousel() {
           className="slide-enter min-h-[15rem] sm:min-h-[12rem]"
         >
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt/15 text-cobalt-light">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand/15 text-brand-light">
               <SlideIcon className="h-5 w-5" aria-hidden="true" />
             </span>
             <p className="text-sm">
@@ -128,7 +128,7 @@ function Carousel() {
               href={slide.link.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt-light transition-colors hover:text-paper"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-light transition-colors hover:text-paper"
             >
               {slide.link.label}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -148,7 +148,7 @@ function Carousel() {
               aria-current={index === activeIndex ? 'true' : undefined}
               onClick={() => goTo(index)}
               className={`h-2.5 rounded-full transition-all duration-300 ${
-                index === activeIndex ? 'w-7 bg-cobalt' : 'w-2.5 bg-paper/25 hover:bg-paper/45'
+                index === activeIndex ? 'w-7 bg-brand' : 'w-2.5 bg-paper/25 hover:bg-paper/45'
               }`}
             />
           ))}
@@ -159,7 +159,7 @@ function Carousel() {
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
             aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper transition-colors duration-200 hover:border-brand hover:text-brand-light"
           >
             {isPlaying ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
           </button>
@@ -167,7 +167,7 @@ function Carousel() {
             type="button"
             onClick={goPrev}
             aria-label="Previous slide"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper transition-colors duration-200 hover:border-brand hover:text-brand-light"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -175,7 +175,7 @@ function Carousel() {
             type="button"
             onClick={goNext}
             aria-label="Next slide"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper transition-colors duration-200 hover:border-brand hover:text-brand-light"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>

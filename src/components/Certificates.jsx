@@ -30,13 +30,13 @@ function Certificates() {
 
   if (status === 'error') {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-red-400/40 bg-ink-soft p-8 text-center sm:flex-row sm:text-left">
-        <AlertCircle className="h-6 w-6 shrink-0 text-red-400" aria-hidden="true" />
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-red-500/40 bg-ink-soft p-8 text-center sm:flex-row sm:text-left">
+        <AlertCircle className="h-6 w-6 shrink-0 text-red-600" aria-hidden="true" />
         <p className="flex-1 text-sm text-paper/75">The certificates couldn’t be loaded.</p>
         <button
           type="button"
           onClick={retry}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-paper transition-colors hover:border-cobalt hover:text-cobalt-light"
+          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-paper transition-colors hover:border-brand hover:text-brand-light"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
           Try again
@@ -52,10 +52,10 @@ function Certificates() {
         return (
           <li
             key={certificate.id}
-            className="card-enter group flex gap-4 rounded-xl border border-line bg-ink-soft p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt/50"
+            className="card-enter group flex gap-4 rounded-xl border border-line bg-ink-soft p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50"
             style={{ animationDelay: `${index * 60}ms` }}
           >
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sage/15 text-sage">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
@@ -68,7 +68,7 @@ function Certificates() {
                     href={certificate.verify}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-cobalt-light transition-colors hover:text-paper"
+                    className="inline-flex items-center gap-1 font-semibold text-brand-light transition-colors hover:text-paper"
                   >
                     Verify
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

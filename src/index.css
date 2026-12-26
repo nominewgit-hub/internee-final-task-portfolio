@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
+/* Light, professional palette: white canvas, slate text, blue primary, teal accent.
+   Class names keep their original roles (ink = background, paper = text) so the components stay simple. */
 @theme {
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
-  --color-ink: #12151c;
-  --color-ink-soft: #1b1f2a;
-  --color-paper: #f5f1e8;
-  --color-paper-dim: #e9e3d5;
-  --color-cobalt: #3d5aff;
-  --color-cobalt-dim: #2a3fc9;
-  /* Lighter cobalt for small text on dark backgrounds (~7:1 contrast on ink) */
-  --color-cobalt-light: #8c9eff;
-  --color-sage: #8fa98c;
-  --color-line: #2a2f3d;
+  --color-ink: #ffffff;
+  --color-ink-soft: #f5f7fb;
+  --color-paper: #0f172a;
+  --color-paper-dim: #475569;
+  --color-brand: #2563eb;
+  --color-brand-dim: #1d4ed8;
+  --color-brand-light: #1d4ed8;
+  --color-accent: #0f766e;
+  --color-line: #e2e8f0;
 }
 
 * {
@@ -51,17 +52,18 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-cobalt);
-  color: var(--color-paper);
+  background-color: var(--color-brand);
+  color: #ffffff;
 }
 
 /* Visible keyboard focus, consistent across custom controls */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--color-cobalt);
+  outline: 2px solid var(--color-brand);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -88,7 +90,7 @@ textarea:focus-visible,
   }
 }
 
-/* Project cards fade in, staggered, whenever the filter changes */
+/* Cards fade in, staggered, whenever the list changes */
 @keyframes card-in {
   from {
     opacity: 0;
@@ -115,7 +117,7 @@ textarea:focus-visible,
 }
 
 .skeleton {
-  background: linear-gradient(90deg, var(--color-ink-soft) 25%, #242a38 50%, var(--color-ink-soft) 75%);
+  background: linear-gradient(90deg, #e9eef7 25%, #f8fafc 50%, #e9eef7 75%);
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
@@ -123,8 +125,8 @@ textarea:focus-visible,
 /* Hero backdrop: faint grid that fades out from the top */
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgb(245 241 232 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(245 241 232 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 25%, transparent 75%);
 }
@@ -160,7 +162,7 @@ textarea:focus-visible,
   animation: drawer-in 0.22s ease-out both;
 }
 
-/* Carousel slide cross-fade */
+/* Slider cross-fade */
 @keyframes slide-fade {
   from {
     opacity: 0;
@@ -176,7 +178,7 @@ textarea:focus-visible,
   animation: slide-fade 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Scrollbar tuned to the ink theme */
+/* Scrollbar tuned to the light theme */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -184,9 +186,9 @@ textarea:focus-visible,
   background: var(--color-ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-line);
+  background: #cbd5e1;
   border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-cobalt-dim);
+  background: var(--color-brand);
 }

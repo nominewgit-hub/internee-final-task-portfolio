@@ -94,8 +94,8 @@ const FOOTER_LINKS = [
 
 function StatusChip({ children }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-sage/15 px-2.5 py-1 text-xs font-medium text-sage">
-      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sage" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
+      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" aria-hidden="true" />
       {children}
     </span>
   )
@@ -103,8 +103,8 @@ function StatusChip({ children }) {
 
 function LearningStep({ step, index }) {
   const styles = {
-    done: { icon: CheckCircle2, color: 'text-sage', border: 'border-line' },
-    current: { icon: null, color: 'text-cobalt-light', border: 'border-cobalt/60 shadow-[0_18px_40px_-24px_rgba(61,90,255,0.8)]' },
+    done: { icon: CheckCircle2, color: 'text-accent', border: 'border-line' },
+    current: { icon: null, color: 'text-brand-light', border: 'border-brand/60 shadow-[0_18px_40px_-24px_rgba(37,99,235,0.8)]' },
     next: { icon: Clock, color: 'text-paper/60', border: 'border-dashed border-line' },
   }[step.state]
   const Icon = styles.icon
@@ -117,8 +117,8 @@ function LearningStep({ step, index }) {
           <Icon className={`h-5 w-5 ${styles.color}`} aria-hidden="true" />
         ) : (
           <span className="relative flex h-3 w-3" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cobalt opacity-60" />
-            <span className="relative inline-flex h-3 w-3 rounded-full bg-cobalt" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+            <span className="relative inline-flex h-3 w-3 rounded-full bg-brand" />
           </span>
         )}
       </div>
@@ -133,7 +133,7 @@ function App() {
     <div className="min-h-screen bg-ink font-body text-paper">
       <a
         href="#main"
-        className="sr-only z-[60] rounded-full bg-cobalt px-4 py-2 text-sm font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[60] rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Skip to content
       </a>
@@ -145,36 +145,35 @@ function App() {
           <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-cobalt/20 blur-[120px] lg:left-[72%]"
+            className="pointer-events-none absolute -top-48 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-brand/20 blur-[120px] lg:left-[72%]"
           />
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-14 grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
             <Reveal>
               <p className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-soft/70 px-3.5 py-1.5 text-xs font-medium text-paper/80 backdrop-blur">
-                <span className="h-2 w-2 rounded-full bg-sage" aria-hidden="true" />
-                Computer Engineering · Class of 2027
+                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                Computer Engineering Student · Abbottabad, Pakistan
               </p>
               <h1 className="mt-6 text-balance font-display text-4xl font-semibold leading-[1.08] tracking-tight text-paper sm:text-5xl lg:text-6xl">
-                I study how networks connect things, and{' '}
-                <span className="bg-linear-to-r from-cobalt-light to-sage bg-clip-text text-transparent">I build for the web.</span>
+                Hi, I’m Muhammad Noman.{' '}
+                <span className="bg-linear-to-r from-brand to-accent bg-clip-text text-transparent">I build clear, useful websites.</span>
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/70 sm:text-lg">
-                I’m Muhammad Noman, a Computer Engineering student at COMSATS University Islamabad,
-                Abbottabad Campus. I focus on networking and communication systems, build web
-                frontends, and explore AI and computer vision.
+                I’m a computer engineering student at COMSATS University Islamabad, graduating in 2027.
+                I enjoy building websites and learning how networks connect people and devices.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#projects"
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-semibold text-paper transition-all duration-200 hover:bg-cobalt-dim hover:shadow-[0_12px_30px_-12px_rgba(61,90,255,0.9)]"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-brand-dim hover:shadow-[0_12px_30px_-12px_rgba(37,99,235,0.9)]"
                 >
                   View projects
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
+                  className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:border-brand hover:text-brand-light"
                 >
                   Contact me
                 </a>
@@ -186,7 +185,7 @@ function App() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${label} profile (opens in a new tab)`}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-paper/75 transition-colors duration-200 hover:border-cobalt hover:text-paper"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-paper/75 transition-colors duration-200 hover:border-brand hover:text-paper"
                     >
                       <Icon className="h-4.5 w-4.5" />
                     </a>
@@ -209,7 +208,7 @@ function App() {
               <figure className="relative mx-auto w-full max-w-sm">
                 <div
                   aria-hidden="true"
-                  className="absolute -inset-px rounded-[1.1rem] bg-linear-to-br from-cobalt/60 via-line to-sage/40"
+                  className="absolute -inset-px rounded-[1.1rem] bg-linear-to-br from-brand/60 via-line to-accent/40"
                 />
                 <div className="relative rounded-2xl bg-ink-soft p-5 sm:p-6">
                   <img
@@ -231,8 +230,8 @@ function App() {
                   </figcaption>
                 </div>
                 <div className="float absolute -left-3 top-8 hidden items-center gap-2 rounded-xl border border-line bg-ink/90 px-3 py-2 text-xs font-medium text-paper shadow-xl backdrop-blur sm:flex">
-                  <ScanEye className="h-4 w-4 text-cobalt-light" aria-hidden="true" />
-                  FYP: computer vision
+                  <ScanEye className="h-4 w-4 text-brand-light" aria-hidden="true" />
+                  Final year project
                 </div>
               </figure>
             </Reveal>
@@ -259,9 +258,9 @@ function App() {
               </p>
               <ul className="grid gap-4 pt-3 sm:grid-cols-2">
                 {ABOUT_CARDS.map(({ icon: Icon, title, text, status }) => (
-                  <li key={title} className="rounded-xl border border-line bg-ink p-5 transition-colors duration-300 hover:border-cobalt/50">
+                  <li key={title} className="rounded-xl border border-line bg-ink p-5 transition-colors duration-300 hover:border-brand/50">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt/15 text-cobalt-light">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand/15 text-brand-light">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       {status && <StatusChip>{status}</StatusChip>}
@@ -291,12 +290,12 @@ function App() {
               {SKILL_GROUPS.map(({ title, icon: Icon, items }, index) => (
                 <li
                   key={title}
-                  className={`group rounded-xl border border-line bg-ink-soft p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt/50 ${
+                  className={`group rounded-xl border border-line bg-ink-soft p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 ${
                     index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'
                   } ${index === SKILL_GROUPS.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''}`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cobalt/15 text-cobalt-light transition-colors duration-300 group-hover:bg-cobalt group-hover:text-paper">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand/15 text-brand-light transition-colors duration-300 group-hover:bg-brand group-hover:text-paper">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <h3 className="font-display text-lg font-semibold text-paper">{title}</h3>
@@ -353,7 +352,7 @@ function App() {
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-cobalt-light transition-colors hover:text-paper"
+                className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-brand-light transition-colors hover:text-paper"
               >
                 <GitHubIcon className="h-4 w-4" />
                 Everything on GitHub
@@ -386,7 +385,7 @@ function App() {
         <section id="contact" className="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-28">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-cobalt/15 blur-[110px]"
+            className="pointer-events-none absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-brand/15 blur-[110px]"
           />
           <div className="relative mx-auto grid max-w-6xl gap-12 grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
             <Reveal>
@@ -398,24 +397,24 @@ function App() {
 
               <ul className="mt-8 space-y-3">
                 <li className="flex items-center gap-3 rounded-xl border border-line bg-ink-soft p-4">
-                  <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cobalt/15 text-cobalt-light min-[400px]:inline-flex">
+                  <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand-light min-[400px]:inline-flex">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-paper/60">Email</p>
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="block truncate text-sm font-semibold text-paper transition-colors hover:text-cobalt-light">
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="block truncate text-sm font-semibold text-paper transition-colors hover:text-brand-light">
                       {CONTACT_EMAIL}
                     </a>
                   </div>
                   <CopyButton text={CONTACT_EMAIL} label="email address" />
                 </li>
                 <li className="flex items-center gap-3 rounded-xl border border-line bg-ink-soft p-4">
-                  <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cobalt/15 text-cobalt-light min-[400px]:inline-flex">
+                  <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand-light min-[400px]:inline-flex">
                     <GraduationCap className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-paper/60">University email</p>
-                    <a href={`mailto:${UNIVERSITY_EMAIL}`} className="block truncate text-sm font-semibold text-paper transition-colors hover:text-cobalt-light">
+                    <a href={`mailto:${UNIVERSITY_EMAIL}`} className="block truncate text-sm font-semibold text-paper transition-colors hover:text-brand-light">
                       {UNIVERSITY_EMAIL}
                     </a>
                   </div>
@@ -427,9 +426,9 @@ function App() {
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-3 rounded-xl border border-line bg-ink-soft p-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-cobalt/60"
+                      className="flex items-center gap-3 rounded-xl border border-line bg-ink-soft p-4 text-sm font-semibold text-paper transition-colors duration-200 hover:border-brand/60"
                     >
-                      <Icon className="h-5 w-5 text-cobalt-light" />
+                      <Icon className="h-5 w-5 text-brand-light" />
                       {label}
                       <ArrowUpRight className="ml-auto h-4 w-4 text-paper/60" aria-hidden="true" />
                       <span className="sr-only">(opens in a new tab)</span>
@@ -444,7 +443,7 @@ function App() {
             </Reveal>
 
             <Reveal delay={100}>
-              <ContactForm recipient={CONTACT_EMAIL} />
+              <ContactForm />
             </Reveal>
           </div>
         </section>
@@ -456,7 +455,7 @@ function App() {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <a href="#home" className="inline-flex items-center gap-2 font-display text-base font-semibold text-paper">
-                <Braces className="h-4 w-4 text-cobalt" aria-hidden="true" />
+                <Braces className="h-4 w-4 text-brand" aria-hidden="true" />
                 Muhammad Noman
               </a>
               <p className="mt-1 text-sm text-paper/60">Computer Engineering student · Abbottabad, Pakistan</p>
@@ -480,7 +479,7 @@ function App() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${label} profile (opens in a new tab)`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper/70 transition-colors hover:border-cobalt hover:text-paper"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-paper/70 transition-colors hover:border-brand hover:text-paper"
                 >
                   <Icon className="h-4 w-4" />
                 </a>

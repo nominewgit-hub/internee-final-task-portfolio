@@ -44,7 +44,7 @@ function CopyButton({ text, label }) {
         aria-label={`Copy ${label}`}
         title={copied ? 'Copied' : `Copy ${label}`}
         className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
-          copied ? 'border-sage/60 text-sage' : 'border-line text-paper/60 hover:border-cobalt hover:text-cobalt-light'
+          copied ? 'border-accent/60 text-accent' : 'border-line text-paper/60 hover:border-brand hover:text-brand-light'
         }`}
       >
         {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}

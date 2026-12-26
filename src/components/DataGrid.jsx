@@ -47,25 +47,25 @@ function ProjectCard({ project }) {
   const Icon = ICONS[project.icon] ?? Code2
 
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border border-line bg-ink-soft p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cobalt/60 hover:shadow-[0_22px_45px_-24px_rgba(61,90,255,0.55)]">
+    <article className="group relative flex h-full flex-col rounded-xl border border-line bg-ink-soft p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_22px_45px_-24px_rgba(37,99,235,0.55)]">
       <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cobalt/15 text-cobalt-light transition-colors duration-300 group-hover:bg-cobalt group-hover:text-paper">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/15 text-brand-light transition-colors duration-300 group-hover:bg-brand group-hover:text-paper">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         {project.status && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-sage/15 px-2.5 py-1 text-xs font-medium text-sage">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sage" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 text-xs font-medium text-accent">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" aria-hidden="true" />
             {project.status}
           </span>
         )}
         {project.badge && (
-          <span className="rounded-full border border-cobalt/40 bg-cobalt/10 px-2.5 py-1 text-xs font-medium text-cobalt-light">
+          <span className="rounded-full border border-brand/40 bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand-light">
             {project.badge}
           </span>
         )}
       </div>
 
-      <p className="mt-5 text-xs font-medium text-sage">{project.category}</p>
+      <p className="mt-5 text-xs font-medium text-accent">{project.category}</p>
       <h3 className="mt-1 font-display text-lg font-semibold leading-snug text-paper">{project.title}</h3>
       <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/65">{project.description}</p>
 
@@ -86,7 +86,7 @@ function ProjectCard({ project }) {
               href={project.live}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-semibold text-cobalt-light transition-colors hover:text-paper"
+              className="inline-flex items-center gap-1.5 font-semibold text-brand-light transition-colors hover:text-paper"
             >
               Live demo
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -133,14 +133,14 @@ function SkeletonGrid() {
 
 function ErrorPanel({ onRetry }) {
   return (
-    <div className="mt-8 flex flex-col items-center rounded-xl border border-red-400/40 bg-ink-soft p-10 text-center">
-      <AlertCircle className="h-8 w-8 text-red-400" aria-hidden="true" />
+    <div className="mt-8 flex flex-col items-center rounded-xl border border-red-500/40 bg-ink-soft p-10 text-center">
+      <AlertCircle className="h-8 w-8 text-red-600" aria-hidden="true" />
       <p className="mt-3 font-display text-lg font-semibold text-paper">The projects couldn’t be loaded.</p>
       <p className="mt-1 text-sm text-paper/65">Check your connection and try again.</p>
       <button
         type="button"
         onClick={onRetry}
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-cobalt-dim"
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-dim"
       >
         <RefreshCw className="h-4 w-4" aria-hidden="true" />
         Try again
@@ -192,7 +192,7 @@ function DataGrid() {
               onClick={() => selectFilter(option.id)}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${
                 isActive
-                  ? 'border-cobalt bg-cobalt text-paper shadow-[0_8px_24px_-12px_rgba(61,90,255,0.9)]'
+                  ? 'border-brand bg-brand text-white shadow-[0_8px_24px_-12px_rgba(37,99,235,0.9)]'
                   : 'border-line text-paper/75 hover:border-paper/40 hover:text-paper'
               }`}
             >
@@ -235,7 +235,7 @@ function DataGrid() {
                 onClick={() => setShowAll((prev) => !prev)}
                 aria-expanded={showAll}
                 aria-controls="project-list"
-                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:border-brand hover:text-brand-light"
               >
                 {showAll ? 'Show fewer projects' : `Show all ${visible.length} projects (${hiddenCount} more)`}
                 <ChevronDown

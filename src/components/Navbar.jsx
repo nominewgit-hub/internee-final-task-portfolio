@@ -98,7 +98,7 @@ function Navbar() {
           href="#home"
           className="flex items-center gap-2 whitespace-nowrap font-display text-base font-semibold tracking-tight text-paper sm:text-lg"
         >
-          <Braces className="h-5 w-5 text-cobalt" aria-hidden="true" />
+          <Braces className="h-5 w-5 text-brand" aria-hidden="true" />
           Muhammad Noman
         </a>
 
@@ -118,7 +118,7 @@ function Navbar() {
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-cobalt transition-transform duration-300 ${
+                    className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-brand transition-transform duration-300 ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -130,7 +130,7 @@ function Navbar() {
 
         <a
           href="#contact"
-          className="hidden rounded-full bg-cobalt px-4 py-2 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-cobalt-dim lg:inline-block"
+          className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-dim lg:inline-block"
         >
           Contact me
         </a>
@@ -170,7 +170,7 @@ function Navbar() {
                     }`}
                   >
                     {link.label}
-                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden="true" />}
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />}
                   </a>
                 </li>
               )
@@ -179,7 +179,7 @@ function Navbar() {
           <a
             href="#contact"
             onClick={handleNavClick}
-            className="mt-3 block rounded-full bg-cobalt px-5 py-3 text-center text-sm font-semibold text-paper transition-colors duration-200 hover:bg-cobalt-dim"
+            className="mt-3 block rounded-full bg-brand px-5 py-3 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-dim"
           >
             Contact me
           </a>
@@ -191,7 +191,7 @@ function Navbar() {
         ref={progressRef}
         aria-hidden="true"
         style={{ transform: 'scaleX(0)' }}
-        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-linear-to-r from-cobalt to-sage"
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-linear-to-r from-brand to-accent"
       />
     </header>
   )
