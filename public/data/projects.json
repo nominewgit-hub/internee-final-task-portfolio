@@ -1,0 +1,100 @@
+[
+  {
+    "id": "fyp-vision",
+    "title": "Real-Time Vision-Based Trajectory Prediction of Moving Objects",
+    "group": "ai",
+    "category": "Final Year Project",
+    "status": "In progress",
+    "description": "My final year project in computer vision: following moving objects in video and predicting where they go next. Full details will be shared when the project is complete.",
+    "topics": ["Computer vision", "Motion prediction"],
+    "icon": "scan"
+  },
+  {
+    "id": "flex-imu",
+    "title": "Flex Sensor + MPU6050 Orientation Tracker",
+    "group": "embedded",
+    "category": "Embedded systems",
+    "description": "Combines a flex sensor and an MPU6050 motion sensor to measure bend, roll, pitch and yaw in real time, with complementary-filter sensor fusion and gyro drift compensation.",
+    "topics": ["Arduino", "C++", "MPU6050"],
+    "repo": "https://github.com/nominewgit-hub/Flex-Sensor-MPU6050-Orientation-Tracking-System",
+    "icon": "cpu"
+  },
+  {
+    "id": "sms-spam",
+    "title": "SMS Spam Classifier",
+    "group": "ai",
+    "category": "Machine learning",
+    "description": "Classifies text messages as spam or normal. It catches 87.5% of spam and rarely flags a normal message.",
+    "topics": ["Python", "scikit-learn", "Streamlit"],
+    "repo": "https://github.com/nominewgit-hub/Identify-Spam-SMS-Messages-Using-Artificial-Intelligence-AI-",
+    "icon": "bot"
+  },
+  {
+    "id": "weather",
+    "title": "Weather App",
+    "group": "web",
+    "category": "Web development",
+    "badge": "Internee.pk task 2",
+    "description": "Shows current weather for any city, with geolocation, weather icons, loading and error states, and a background that changes with the conditions.",
+    "topics": ["JavaScript", "Open-Meteo API"],
+    "repo": "https://github.com/nominewgit-hub/Weather-App",
+    "live": "https://nominewgit-hub.github.io/Weather-App/",
+    "icon": "weather"
+  },
+  {
+    "id": "cv-builder",
+    "title": "CV Builder",
+    "group": "web",
+    "category": "Web development",
+    "description": "Turns a five-step form into a printable CV, with a live preview, automatic saving and several templates.",
+    "topics": ["JavaScript", "HTML", "CSS"],
+    "repo": "https://github.com/nominewgit-hub/Professional-CV-Builder-Interactive-Resume-Generator",
+    "live": "https://nominewgit-hub.github.io/Professional-CV-Builder-Interactive-Resume-Generator/",
+    "icon": "cv"
+  },
+  {
+    "id": "image-picker",
+    "title": "Drag & Drop Image Picker",
+    "group": "web",
+    "category": "Web development",
+    "badge": "Internee.pk task",
+    "description": "Drag-and-drop uploader with instant image preview, file validation and localStorage persistence.",
+    "topics": ["HTML", "CSS", "JavaScript"],
+    "repo": "https://github.com/nominewgit-hub/Drag-Drop-File-Uploader",
+    "live": "https://nominewgit-hub.github.io/Drag-Drop-File-Uploader/",
+    "icon": "upload"
+  },
+  {
+    "id": "chat",
+    "title": "Real-time Chat Frontend",
+    "group": "web",
+    "category": "Web development",
+    "description": "Frontend-only chat interface with instant message rendering, localStorage persistence and a rule-based chatbot.",
+    "topics": ["JavaScript", "localStorage"],
+    "repo": "https://github.com/nominewgit-hub/Real-time-Chat-Frontend",
+    "live": "https://nominewgit-hub.github.io/Real-time-Chat-Frontend/",
+    "icon": "chat"
+  },
+  {
+    "id": "intro-page",
+    "title": "Personal Introduction Page",
+    "group": "web",
+    "category": "Web development",
+    "badge": "Internee.pk task 1",
+    "description": "Responsive introduction page with About Me, tech interests and hobbies sections.",
+    "topics": ["HTML", "CSS", "JavaScript"],
+    "repo": "https://github.com/nominewgit-hub/internee-task-1-Introduce-Yourself",
+    "live": "https://nominewgit-hub.github.io/internee-task-1-Introduce-Yourself/",
+    "icon": "code"
+  },
+  {
+    "id": "tic-tac-toe",
+    "title": "Tic-Tac-Toe",
+    "group": "cpp",
+    "category": "C++ project",
+    "description": "The classic two-player game on a 3×3 grid, written in C++.",
+    "topics": ["C++"],
+    "repo": "https://github.com/nominewgit-hub/-Tic-Tac-Toe-C-",
+    "icon": "game"
+  }
+]

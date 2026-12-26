@@ -66,20 +66,58 @@ textarea:focus-visible,
   border-radius: 4px;
 }
 
-/* Section reveal on scroll into view — one orchestrated moment, not per-card motion */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
+/* Scroll reveal: elements wrapped in <Reveal> rise in the first time they enter the viewport */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
-.reveal {
-  animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* Project cards fade in, staggered, whenever the filter changes */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card-enter {
+  animation: card-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Loading placeholder shimmer */
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-ink-soft) 25%, #242a38 50%, var(--color-ink-soft) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
 }
 
 /* Mobile nav drawer */

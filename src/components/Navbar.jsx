@@ -13,13 +13,46 @@ const NAV_LINKS = [
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [activeId, setActiveId] = useState(NAV_LINKS[0].href.slice(1))
   const toggleRef = useRef(null)
+  const progressRef = useRef(null)
 
+  // One rAF-throttled scroll handler drives the header background, the reading
+  // progress bar and the active-section highlight (scroll-spy).
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12)
-    onScroll()
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      setIsScrolled(y > 12)
+
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, y / maxScroll) : 0})`
+      }
+
+      // The active section is the last one whose top has passed a line 35% down the viewport
+      const marker = y + window.innerHeight * 0.35
+      let current = NAV_LINKS[0].href.slice(1)
+      for (const link of NAV_LINKS) {
+        const section = document.getElementById(link.href.slice(1))
+        if (section && section.getBoundingClientRect().top + y <= marker) current = link.href.slice(1)
+      }
+      // At the very bottom, the last section wins even if it is too short to reach the marker
+      if (maxScroll > 0 && y >= maxScroll - 2) current = NAV_LINKS[NAV_LINKS.length - 1].href.slice(1)
+      setActiveId(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   // Lock body scroll while the mobile drawer is open
@@ -71,16 +104,28 @@ function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-5 lg:flex xl:gap-6">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm font-medium text-paper/75 transition-colors duration-200 hover:text-paper"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.href.slice(1)
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative py-1 text-sm font-medium transition-colors duration-200 hover:text-paper ${
+                    isActive ? 'text-paper' : 'text-paper/70'
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-cobalt transition-transform duration-300 ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
         <a
@@ -106,22 +151,30 @@ function Navbar() {
 
       {/* Mobile drawer */}
       {isOpen && (
-        <div
+        <nav
           id="mobile-nav"
+          aria-label="Mobile"
           className="drawer-open max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-ink px-5 pb-6 pt-2 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={handleNavClick}
-                  className="block rounded-lg px-3 py-3 text-base font-medium text-paper/85 transition-colors duration-150 hover:bg-ink-soft hover:text-paper"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeId === link.href.slice(1)
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={handleNavClick}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium transition-colors duration-150 hover:bg-ink-soft hover:text-paper ${
+                      isActive ? 'bg-ink-soft text-paper' : 'text-paper/80'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden="true" />}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
           <a
             href="#contact"
@@ -130,8 +183,16 @@ function Navbar() {
           >
             Contact me
           </a>
-        </div>
+        </nav>
       )}
+
+      {/* Reading progress */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        style={{ transform: 'scaleX(0)' }}
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-linear-to-r from-cobalt to-sage"
+      />
     </header>
   )
 }

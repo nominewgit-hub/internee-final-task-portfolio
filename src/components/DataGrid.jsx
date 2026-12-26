@@ -1,136 +1,214 @@
-import { ArrowUpRight, Bot, CloudSun, Code2, Cpu, FileUp, FileUser, Gamepad2, MessageCircle } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Bot,
+  CloudSun,
+  Code2,
+  Cpu,
+  FileUp,
+  FileUser,
+  Gamepad2,
+  MessageCircle,
+  RefreshCw,
+  ScanEye,
+} from 'lucide-react'
+import useFetchJson from '../hooks/useFetchJson'
+import { GitHubIcon } from './BrandIcons'
 
-const PROJECTS = [
-  {
-    id: 1,
-    title: 'Real-Time Vision-Based Trajectory Prediction of Moving Objects',
-    category: 'Final Year Project proposal',
-    description: 'A proposed camera-based study of ping-pong ball motion in a controlled 2D environment, comparing linear extrapolation, polynomial fitting and Kalman filtering. Implementation status has not been confirmed.',
-    topics: ['Computer vision', 'Motion prediction'],
-    icon: Cpu,
-  },
-  {
-    id: 2,
-    title: 'Flex Sensor + MPU6050 Orientation Tracking',
-    category: 'Embedded systems',
-    description: 'Arduino motion-tracking project using a flex sensor for bend angle and an MPU6050 for roll, pitch and yaw, with complementary-filter sensor fusion and gyro drift compensation.',
-    topics: ['C++', 'Arduino', 'MPU6050'],
-    url: 'https://github.com/nominewgit-hub/Flex-Sensor-MPU6050-Orientation-Tracking-System',
-    icon: Cpu,
-  },
-  {
-    id: 3,
-    title: 'Weather App',
-    category: 'Web development',
-    description: 'Weather lookup by city with current conditions, geolocation support, loading and error states, and a background that responds to the weather.',
-    topics: ['JavaScript', 'Weather API'],
-    url: 'https://github.com/nominewgit-hub/Weather-App',
-    icon: CloudSun,
-  },
-  {
-    id: 4,
-    title: 'Drag & Drop File Uploader',
-    category: 'Web development',
-    description: 'A browser-based uploader with drag-and-drop input, image preview, file validation and localStorage persistence.',
-    topics: ['HTML', 'CSS', 'JavaScript'],
-    url: 'https://github.com/nominewgit-hub/Drag-Drop-File-Uploader',
-    icon: FileUp,
-  },
-  {
-    id: 5,
-    title: 'SMS Spam Classifier',
-    category: 'Machine learning',
-    description: 'A Jupyter Notebook project described as a text classifier for identifying spam SMS messages.',
-    topics: ['Jupyter Notebook', 'Text classification'],
-    url: 'https://github.com/nominewgit-hub/Identify-Spam-SMS-Messages-Using-Artificial-Intelligence-AI-',
-    icon: Bot,
-  },
-  {
-    id: 6,
-    title: 'CV Builder',
-    category: 'Web development',
-    description: 'A client-side resume builder with a guided flow, live preview, automatic saving and multiple templates.',
-    topics: ['JavaScript', 'HTML', 'CSS'],
-    url: 'https://github.com/nominewgit-hub/Professional-CV-Builder-Interactive-Resume-Generator',
-    icon: FileUser,
-  },
-  {
-    id: 7,
-    title: 'Real-time Chat Frontend',
-    category: 'Web development',
-    description: 'A frontend-only chat interface with localStorage persistence and a rule-based chatbot; it does not use a live chat server.',
-    topics: ['JavaScript', 'localStorage'],
-    url: 'https://github.com/nominewgit-hub/Real-time-Chat-Frontend',
-    icon: MessageCircle,
-  },
-  {
-    id: 8,
-    title: 'Tic-Tac-Toe',
-    category: 'C++ project',
-    description: 'A C++ implementation of the classic two-player game on a 3-by-3 board.',
-    topics: ['C++'],
-    url: 'https://github.com/nominewgit-hub/-Tic-Tac-Toe-C-',
-    icon: Gamepad2,
-  },
-  {
-    id: 9,
-    title: 'Personal Introduction Page',
-    category: 'Internship project',
-    description: 'A responsive HTML, CSS and JavaScript introduction page with About Me, tech interests and hobbies sections.',
-    topics: ['HTML', 'CSS', 'JavaScript'],
-    url: 'https://github.com/nominewgit-hub/internee-task-1-Introduce-Yourself',
-    icon: Code2,
-  },
+// Project data lives in public/data/projects.json and is loaded at runtime
+const PROJECTS_URL = `${import.meta.env.BASE_URL}data/projects.json`
+
+const ICONS = {
+  scan: ScanEye,
+  cpu: Cpu,
+  bot: Bot,
+  weather: CloudSun,
+  cv: FileUser,
+  upload: FileUp,
+  chat: MessageCircle,
+  code: Code2,
+  game: Gamepad2,
+}
+
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'web', label: 'Web' },
+  { id: 'ai', label: 'AI & vision' },
+  { id: 'embedded', label: 'Embedded' },
+  { id: 'cpp', label: 'C++' },
 ]
 
-function DataGrid() {
+function ProjectCard({ project }) {
+  const Icon = ICONS[project.icon] ?? Code2
+
   return (
-    <div className="grid gap-6 sm:grid-cols-2">
-      {PROJECTS.map((project) => {
-        const Icon = project.icon
-        return (
-          <article
-            key={project.id}
-            className="group flex h-full flex-col rounded-xl border border-line bg-ink-soft p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cobalt/60"
-          >
-            <div className="flex items-start justify-between">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt/15 text-cobalt">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              {project.url ? (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${project.title} on GitHub`}
-                  className="rounded-sm text-paper/60 transition-colors hover:text-cobalt-light focus-visible:outline"
-                >
-                  <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-                </a>
-              ) : (
-                <ArrowUpRight className="h-5 w-5 text-paper/30" aria-hidden="true" />
+    <article className="group relative flex h-full flex-col rounded-xl border border-line bg-ink-soft p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cobalt/60 hover:shadow-[0_22px_45px_-24px_rgba(61,90,255,0.55)]">
+      <div className="flex items-start justify-between gap-3">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cobalt/15 text-cobalt-light transition-colors duration-300 group-hover:bg-cobalt group-hover:text-paper">
+          <Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        {project.status && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sage/15 px-2.5 py-1 text-xs font-medium text-sage">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sage" aria-hidden="true" />
+            {project.status}
+          </span>
+        )}
+        {project.badge && (
+          <span className="rounded-full border border-cobalt/40 bg-cobalt/10 px-2.5 py-1 text-xs font-medium text-cobalt-light">
+            {project.badge}
+          </span>
+        )}
+      </div>
+
+      <p className="mt-5 text-xs font-medium text-sage">{project.category}</p>
+      <h3 className="mt-1 font-display text-lg font-semibold leading-snug text-paper">{project.title}</h3>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/65">{project.description}</p>
+
+      {project.topics?.length > 0 && (
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+          {project.topics.map((topic) => (
+            <li key={topic} className="rounded-full border border-line px-3 py-1 text-xs font-medium text-paper/70">
+              {topic}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {(project.live || project.repo) && (
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-sm">
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-cobalt-light transition-colors hover:text-paper"
+            >
+              Live demo
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">of {project.title} (opens in a new tab)</span>
+            </a>
+          )}
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-paper/70 transition-colors hover:text-paper"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              Code
+              <span className="sr-only">for {project.title} on GitHub (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  )
+}
+
+function SkeletonGrid() {
+  return (
+    <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+      {Array.from({ length: 6 }, (_, index) => (
+        <li key={index} className="rounded-xl border border-line bg-ink-soft p-6">
+          <div className="skeleton h-11 w-11 rounded-xl" />
+          <div className="skeleton mt-5 h-3 w-24 rounded" />
+          <div className="skeleton mt-3 h-5 w-3/4 rounded" />
+          <div className="skeleton mt-4 h-3 w-full rounded" />
+          <div className="skeleton mt-2 h-3 w-5/6 rounded" />
+          <div className="mt-5 flex gap-2">
+            <div className="skeleton h-6 w-16 rounded-full" />
+            <div className="skeleton h-6 w-20 rounded-full" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function ErrorPanel({ onRetry }) {
+  return (
+    <div className="mt-8 flex flex-col items-center rounded-xl border border-red-400/40 bg-ink-soft p-10 text-center">
+      <AlertCircle className="h-8 w-8 text-red-400" aria-hidden="true" />
+      <p className="mt-3 font-display text-lg font-semibold text-paper">The projects couldn’t be loaded.</p>
+      <p className="mt-1 text-sm text-paper/65">Check your connection and try again.</p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-cobalt-dim"
+      >
+        <RefreshCw className="h-4 w-4" aria-hidden="true" />
+        Try again
+      </button>
+    </div>
+  )
+}
+
+function DataGrid() {
+  const { data, status, retry } = useFetchJson(PROJECTS_URL)
+  const [filter, setFilter] = useState('all')
+
+  const projects = useMemo(() => data ?? [], [data])
+  const counts = useMemo(() => {
+    const result = { all: projects.length }
+    for (const project of projects) result[project.group] = (result[project.group] ?? 0) + 1
+    return result
+  }, [projects])
+  const visible = filter === 'all' ? projects : projects.filter((project) => project.group === filter)
+
+  const statusMessage =
+    status === 'loading' ? 'Loading projects…' : status === 'success' ? `Showing ${visible.length} projects` : ''
+
+  return (
+    <div>
+      <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+        {FILTERS.map((option) => {
+          const isActive = filter === option.id
+          return (
+            <button
+              key={option.id}
+              type="button"
+              data-filter={option.id}
+              aria-pressed={isActive}
+              disabled={status !== 'success'}
+              onClick={() => setFilter(option.id)}
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${
+                isActive
+                  ? 'border-cobalt bg-cobalt text-paper shadow-[0_8px_24px_-12px_rgba(61,90,255,0.9)]'
+                  : 'border-line text-paper/75 hover:border-paper/40 hover:text-paper'
+              }`}
+            >
+              {option.label}
+              {status === 'success' && (
+                <span className={`text-xs tabular-nums ${isActive ? 'text-paper/80' : 'text-paper/60'}`}>
+                  {counts[option.id] ?? 0}
+                </span>
               )}
-            </div>
+            </button>
+          )
+        })}
+      </div>
 
-            <p className="mt-5 text-xs font-medium text-sage">{project.category}</p>
-            <h3 className="mt-1 font-display text-xl font-semibold text-paper">{project.title}</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/65">{project.description}</p>
+      <p role="status" className="sr-only">
+        {statusMessage}
+      </p>
 
-            {project.topics.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {project.topics.map((topic) => (
-                  <li
-                    key={topic}
-                    className="rounded-full border border-line px-3 py-1 text-xs font-medium text-paper/70"
-                  >
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </article>
-        )
-      })}
+      {status === 'loading' && <SkeletonGrid />}
+      {status === 'error' && <ErrorPanel onRetry={retry} />}
+      {status === 'success' && (
+        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {visible.map((project, index) => (
+            <li
+              key={`${filter}-${project.id}`}
+              className="card-enter"
+              style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
+            >
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

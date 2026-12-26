@@ -9,6 +9,7 @@ import Navbar from './components/Navbar'
 import Carousel from './components/Carousel'
 import DataGrid from './components/DataGrid'
 import ContactForm from './components/ContactForm'
+import Reveal from './components/Reveal'
 import profileImage from './assets/profile.jpg'
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -35,6 +36,7 @@ function App() {
       <Navbar />
 
       <section id="home" className="relative overflow-hidden px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pt-48">
+        <Reveal>
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
             <p className="text-sm font-medium text-sage">Muhammad Noman <span className="text-paper/60" aria-hidden="true">/</span> Computer Engineering student</p>
@@ -77,9 +79,11 @@ function App() {
             </figcaption>
           </figure>
         </div>
+        </Reveal>
       </section>
 
       <section id="about" className="border-y border-line bg-ink-soft/45 px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
             <div>
@@ -100,9 +104,11 @@ function App() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section id="skills" className="px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-sage">Skills & technologies</p>
@@ -123,9 +129,11 @@ function App() {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section id="current" className="border-y border-line bg-ink-soft/45 px-5 py-16 sm:px-8 sm:py-20">
+        <Reveal>
         <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <div>
             <p className="text-sm font-medium text-sage">Currently</p>
@@ -143,18 +151,22 @@ function App() {
             </p>
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section className="px-5 py-16 sm:px-8 sm:py-20">
+        <Reveal>
         <div className="mx-auto max-w-3xl">
           <h2 className="text-center font-display text-3xl font-semibold text-paper sm:text-4xl">Project notes</h2>
           <div className="mt-9">
             <Carousel />
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section id="projects" className="px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-sage">Selected work</p>
@@ -167,9 +179,11 @@ function App() {
             <DataGrid />
           </div>
         </div>
+        </Reveal>
       </section>
 
       <section id="contact" className="border-t border-line px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <p className="text-sm font-medium text-sage">Contact</p>
@@ -210,6 +224,7 @@ function App() {
 
           <ContactForm />
         </div>
+        </Reveal>
       </section>
 
       <footer className="border-t border-line px-5 py-8 sm:px-8">
