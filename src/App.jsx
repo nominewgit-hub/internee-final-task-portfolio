@@ -37,7 +37,7 @@ function App() {
       <section id="home" className="relative overflow-hidden px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pt-48">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div>
-            <p className="text-sm font-medium text-sage">Muhammad Noman <span className="text-paper/45">/</span> Computer Engineering student</p>
+            <p className="text-sm font-medium text-sage">Muhammad Noman <span className="text-paper/60" aria-hidden="true">/</span> Computer Engineering student</p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.1] text-paper sm:text-5xl lg:text-6xl">
               Building for the web and exploring how objects move.
             </h1>
@@ -56,7 +56,7 @@ function App() {
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt"
+                className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
               >
                 Contact me
               </a>
@@ -227,7 +227,7 @@ function App() {
               <li><a href="#contact" className="transition-colors hover:text-paper">Contact</a></li>
             </ul>
           </nav>
-          <p className="text-xs text-paper/40">© {CURRENT_YEAR} Muhammad Noman</p>
+          <p className="text-xs text-paper/60">© {CURRENT_YEAR} Muhammad Noman</p>
         </div>
       </footer>
     </div>

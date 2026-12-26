@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -38,6 +38,15 @@ function ContactForm() {
   const [errors, setErrors] = useState(INITIAL_ERRORS)
   const [touched, setTouched] = useState({ name: false, email: false, message: false })
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const nameRef = useRef(null)
+  const emailRef = useRef(null)
+  const messageRef = useRef(null)
+  const successHeadingRef = useRef(null)
+
+  // Move focus to the confirmation so keyboard and screen-reader users know the form went through
+  useEffect(() => {
+    if (isSubmitted) successHeadingRef.current?.focus()
+  }, [isSubmitted])
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -66,8 +75,13 @@ function ContactForm() {
     setErrors(nextErrors)
     setTouched({ name: true, email: true, message: true })
 
-    const hasErrors = Object.values(nextErrors).some(Boolean)
-    if (hasErrors) return
+    // Send focus to the first field that needs fixing
+    const fieldRefs = { name: nameRef, email: emailRef, message: messageRef }
+    const firstInvalid = ['name', 'email', 'message'].find((field) => nextErrors[field])
+    if (firstInvalid) {
+      fieldRefs[firstInvalid].current?.focus()
+      return
+    }
 
     // Frontend-only demonstration: no request is sent anywhere.
     setIsSubmitted(true)
@@ -80,9 +94,11 @@ function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <div className="flex flex-col items-center rounded-2xl border border-sage/40 bg-ink-soft p-10 text-center">
+      <div role="status" className="flex flex-col items-center rounded-2xl border border-sage/40 bg-ink-soft p-10 text-center">
         <CheckCircle2 className="h-10 w-10 text-sage" aria-hidden="true" />
-        <h3 className="mt-4 font-display text-xl font-semibold text-paper">Message ready to send</h3>
+        <h3 ref={successHeadingRef} tabIndex={-1} className="mt-4 font-display text-xl font-semibold text-paper">
+          Message ready to send
+        </h3>
         <p className="mt-2 max-w-sm text-sm text-paper/65">
           Your message passed validation. This is a frontend-only demo, so nothing was sent to a
           server — in a live version this is where it would go out.
@@ -106,15 +122,17 @@ function ContactForm() {
             Name
           </label>
           <input
+            ref={nameRef}
             id="name"
             name="name"
+            autoComplete="name"
             type="text"
             value={values.name}
             onChange={handleChange}
             onBlur={handleBlur}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'name-error' : undefined}
-            className={`mt-2 w-full rounded-lg border bg-ink px-4 py-2.5 text-sm text-paper placeholder:text-paper/35 transition-colors duration-200 ${
+            className={`mt-2 w-full rounded-lg border bg-ink px-4 py-2.5 text-sm text-paper placeholder:text-paper/50 transition-colors duration-200 ${
               errors.name ? 'border-red-400' : 'border-line focus:border-cobalt'
             }`}
             placeholder="Your name"
@@ -132,15 +150,17 @@ function ContactForm() {
             Email
           </label>
           <input
+            ref={emailRef}
             id="email"
             name="email"
+            autoComplete="email"
             type="email"
             value={values.email}
             onChange={handleChange}
             onBlur={handleBlur}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'email-error' : undefined}
-            className={`mt-2 w-full rounded-lg border bg-ink px-4 py-2.5 text-sm text-paper placeholder:text-paper/35 transition-colors duration-200 ${
+            className={`mt-2 w-full rounded-lg border bg-ink px-4 py-2.5 text-sm text-paper placeholder:text-paper/50 transition-colors duration-200 ${
               errors.email ? 'border-red-400' : 'border-line focus:border-cobalt'
             }`}
             placeholder="you@example.com"
@@ -158,6 +178,7 @@ function ContactForm() {
             Message
           </label>
           <textarea
+            ref={messageRef}
             id="message"
             name="message"
             rows={5}
@@ -166,7 +187,7 @@ function ContactForm() {
             onBlur={handleBlur}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'message-error' : undefined}
-            className={`mt-2 w-full resize-none rounded-lg border bg-ink px-4 py-2.5 text-sm text-paper placeholder:text-paper/35 transition-colors duration-200 ${
+            className={`mt-2 w-full resize-none rounded-lg border bg-ink px-4 py-2.5 text-sm text-paper placeholder:text-paper/50 transition-colors duration-200 ${
               errors.message ? 'border-red-400' : 'border-line focus:border-cobalt'
             }`}
             placeholder="Write your message here..."

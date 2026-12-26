@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X, Braces } from 'lucide-react'
 
 const NAV_LINKS = [
@@ -13,6 +13,7 @@ const NAV_LINKS = [
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const toggleRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 12)
@@ -26,6 +27,28 @@ function Navbar() {
     document.body.style.overflow = isOpen ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
+    }
+  }, [isOpen])
+
+  // While the drawer is open: Escape closes it (and returns focus to the toggle),
+  // and widening the window past the desktop breakpoint closes it too.
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onBreakpoint = (event) => {
+      if (event.matches) setIsOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    desktop.addEventListener('change', onBreakpoint)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      desktop.removeEventListener('change', onBreakpoint)
     }
   }, [isOpen])
 
@@ -69,6 +92,7 @@ function Navbar() {
 
         {/* Mobile toggle */}
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -84,7 +108,7 @@ function Navbar() {
       {isOpen && (
         <div
           id="mobile-nav"
-          className="drawer-open border-t border-line bg-ink px-5 pb-6 pt-2 lg:hidden"
+          className="drawer-open max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-ink px-5 pb-6 pt-2 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (

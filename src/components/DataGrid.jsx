@@ -103,7 +103,7 @@ function DataGrid() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`View ${project.title} on GitHub`}
-                  className="rounded-sm text-paper/45 transition-colors hover:text-cobalt focus-visible:outline"
+                  className="rounded-sm text-paper/60 transition-colors hover:text-cobalt-light focus-visible:outline"
                 >
                   <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                 </a>
