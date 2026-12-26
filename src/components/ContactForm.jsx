@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, CheckCircle2, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const MIN_MESSAGE_LENGTH = 20
@@ -33,15 +33,23 @@ function validateField(field, value) {
   return ''
 }
 
-function ContactForm() {
+function buildMailto(recipient, { name, email, message }) {
+  const subject = `Portfolio message from ${name.trim()}`
+  const body = `${message.trim()}\n\n${name.trim()}\n${email.trim()}`
+  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+function ContactForm({ recipient }) {
   const [values, setValues] = useState(INITIAL_VALUES)
   const [errors, setErrors] = useState(INITIAL_ERRORS)
   const [touched, setTouched] = useState({ name: false, email: false, message: false })
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  // The validated message, kept so the confirmation can hand it to the visitor's email app
+  const [sentMessage, setSentMessage] = useState(null)
   const nameRef = useRef(null)
   const emailRef = useRef(null)
   const messageRef = useRef(null)
   const successHeadingRef = useRef(null)
+  const isSubmitted = sentMessage !== null
 
   // Move focus to the confirmation so keyboard and screen-reader users know the form went through
   useEffect(() => {
@@ -83,33 +91,42 @@ function ContactForm() {
       return
     }
 
-    // Frontend-only demonstration: no request is sent anywhere.
-    setIsSubmitted(true)
+    // This site has no server: the validated message is handed to the visitor's email app instead
+    setSentMessage(values)
     setValues(INITIAL_VALUES)
     setTouched({ name: false, email: false, message: false })
     setErrors(INITIAL_ERRORS)
   }
 
-  const handleSendAnother = () => setIsSubmitted(false)
+  const handleSendAnother = () => setSentMessage(null)
 
   if (isSubmitted) {
     return (
-      <div role="status" className="flex flex-col items-center rounded-2xl border border-sage/40 bg-ink-soft p-10 text-center">
+      <div role="status" className="card-enter flex flex-col items-center rounded-2xl border border-sage/40 bg-ink-soft p-8 text-center sm:p-10">
         <CheckCircle2 className="h-10 w-10 text-sage" aria-hidden="true" />
         <h3 ref={successHeadingRef} tabIndex={-1} className="mt-4 font-display text-xl font-semibold text-paper">
           Message ready to send
         </h3>
-        <p className="mt-2 max-w-sm text-sm text-paper/65">
-          Your message passed validation. This is a frontend-only demo, so nothing was sent to a
-          server — in a live version this is where it would go out.
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-paper/65">
+          Thanks, {sentMessage.name.trim()}. Your message passed validation. This site has no server,
+          so the last step opens it in your email app, ready to send.
         </p>
-        <button
-          type="button"
-          onClick={handleSendAnother}
-          className="mt-6 rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-cobalt-dim"
-        >
-          Send another message
-        </button>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={buildMailto(recipient, sentMessage)}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-cobalt-dim"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            Open in email app
+          </a>
+          <button
+            type="button"
+            onClick={handleSendAnother}
+            className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
+          >
+            Write another message
+          </button>
+        </div>
       </div>
     )
   }
@@ -192,20 +209,33 @@ function ContactForm() {
             }`}
             placeholder="Write your message here..."
           />
-          {errors.message && (
-            <p id="message-error" className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400">
-              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              {errors.message}
-            </p>
-          )}
+          <div className="mt-1.5 flex items-start justify-between gap-3">
+            {errors.message ? (
+              <p id="message-error" className="flex items-center gap-1.5 text-xs text-red-400">
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                {errors.message}
+              </p>
+            ) : (
+              <span />
+            )}
+            {/* Live length counter so the 20-character minimum is visible before submitting */}
+            <span
+              className={`shrink-0 text-xs tabular-nums ${
+                values.message.trim().length >= MIN_MESSAGE_LENGTH ? 'text-sage' : 'text-paper/60'
+              }`}
+              aria-hidden="true"
+            >
+              {values.message.trim().length} / {MIN_MESSAGE_LENGTH}+
+            </span>
+          </div>
         </div>
 
         <button
           type="submit"
-          className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-cobalt-dim"
+          className="group mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-semibold text-paper transition-all duration-200 hover:bg-cobalt-dim hover:shadow-[0_12px_30px_-12px_rgba(61,90,255,0.9)] active:scale-[0.98]"
         >
           Send message
-          <Send className="h-4 w-4" aria-hidden="true" />
+          <Send className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </button>
       </div>
     </form>

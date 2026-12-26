@@ -3,6 +3,7 @@ import {
   AlertCircle,
   ArrowUpRight,
   Bot,
+  ChevronDown,
   CloudSun,
   Code2,
   Cpu,
@@ -18,6 +19,9 @@ import { GitHubIcon } from './BrandIcons'
 
 // Project data lives in public/data/projects.json and is loaded at runtime
 const PROJECTS_URL = `${import.meta.env.BASE_URL}data/projects.json`
+
+// Cards shown before "Show all" (two full rows on desktop)
+const INITIAL_COUNT = 6
 
 const ICONS = {
   scan: ScanEye,
@@ -148,6 +152,7 @@ function ErrorPanel({ onRetry }) {
 function DataGrid() {
   const { data, status, retry } = useFetchJson(PROJECTS_URL)
   const [filter, setFilter] = useState('all')
+  const [showAll, setShowAll] = useState(false)
 
   const projects = useMemo(() => data ?? [], [data])
   const counts = useMemo(() => {
@@ -157,8 +162,20 @@ function DataGrid() {
   }, [projects])
   const visible = filter === 'all' ? projects : projects.filter((project) => project.group === filter)
 
+  const shown = showAll ? visible : visible.slice(0, INITIAL_COUNT)
+  const hiddenCount = visible.length - shown.length
+
+  const selectFilter = (id) => {
+    setFilter(id)
+    setShowAll(false)
+  }
+
   const statusMessage =
-    status === 'loading' ? 'Loading projects…' : status === 'success' ? `Showing ${visible.length} projects` : ''
+    status === 'loading'
+      ? 'Loading projects…'
+      : status === 'success'
+        ? `Showing ${shown.length} of ${visible.length} projects`
+        : ''
 
   return (
     <div>
@@ -172,7 +189,7 @@ function DataGrid() {
               data-filter={option.id}
               aria-pressed={isActive}
               disabled={status !== 'success'}
-              onClick={() => setFilter(option.id)}
+              onClick={() => selectFilter(option.id)}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${
                 isActive
                   ? 'border-cobalt bg-cobalt text-paper shadow-[0_8px_24px_-12px_rgba(61,90,255,0.9)]'
@@ -197,17 +214,38 @@ function DataGrid() {
       {status === 'loading' && <SkeletonGrid />}
       {status === 'error' && <ErrorPanel onRetry={retry} />}
       {status === 'success' && (
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project, index) => (
-            <li
-              key={`${filter}-${project.id}`}
-              className="card-enter"
-              style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
-            >
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul id="project-list" className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((project, index) => (
+              <li
+                key={`${filter}-${project.id}`}
+                className="card-enter"
+                // Stagger each batch from zero, so cards added by "Show all" don't wait behind the first six
+                style={{ animationDelay: `${(index % INITIAL_COUNT) * 60}ms` }}
+              >
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+
+          {visible.length > INITIAL_COUNT && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                aria-expanded={showAll}
+                aria-controls="project-list"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:border-cobalt hover:text-cobalt-light"
+              >
+                {showAll ? 'Show fewer projects' : `Show all ${visible.length} projects (${hiddenCount} more)`}
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   )

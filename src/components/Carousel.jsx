@@ -1,26 +1,38 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Layers, Pause, Play } from 'lucide-react'
+import { ArrowUpRight, Bot, ChevronLeft, ChevronRight, Code2, Cpu, Network, Pause, Play, ScanEye } from 'lucide-react'
 
 const SLIDES = [
   {
-    quote: 'This portfolio is built with React, Vite and Tailwind CSS, with separate components for navigation, project cards and the contact form.',
-    name: 'Frontend project',
-    role: 'React · Vite · Tailwind CSS',
+    quote: 'Completed the Internee.pk frontend internship tasks: an introduction page, a weather app and a drag-and-drop image picker. This portfolio is the final task.',
+    name: 'Internee.pk frontend internship',
+    role: '2026 · HTML, CSS, JavaScript, React',
+    icon: Code2,
   },
   {
-    quote: 'The contact form validates its fields in the browser. It currently shows a demo confirmation and does not send messages to a server.',
-    name: 'Contact form',
-    role: 'Client-side validation',
+    quote: 'My SMS spam classifier catches 87.5% of spam and rarely flags a normal message.',
+    name: 'Machine learning',
+    role: 'Python · scikit-learn · Streamlit',
+    icon: Bot,
+    link: { label: 'View the code', href: 'https://github.com/nominewgit-hub/Identify-Spam-SMS-Messages-Using-Artificial-Intelligence-AI-' },
   },
   {
-    quote: 'My Final Year Project is titled Real-Time Vision-Based Trajectory Prediction of Moving Objects.',
-    name: 'Academic work',
-    role: 'Final Year Project',
+    quote: 'Fused a flex sensor and an MPU6050 on an Arduino to track bend, roll, pitch and yaw in real time.',
+    name: 'Embedded systems',
+    role: 'Arduino · C++ · sensor fusion',
+    icon: Cpu,
+    link: { label: 'View the code', href: 'https://github.com/nominewgit-hub/Flex-Sensor-MPU6050-Orientation-Tracking-System' },
   },
   {
-    quote: 'The project uses a responsive navigation menu, keyboard-visible focus states and reduced-motion styling.',
-    name: 'Interface details',
-    role: 'Responsive and accessible UI',
+    quote: 'Studying for the CCNA in online classes with Saylani Welfare, after three Cisco Networking Academy certificates in 2026.',
+    name: 'Networking',
+    role: 'CCNA in progress',
+    icon: Network,
+  },
+  {
+    quote: 'My final year project uses computer vision to follow moving objects in video. Details will follow when it is complete.',
+    name: 'Final year project',
+    role: 'Computer vision · in progress',
+    icon: ScanEye,
   },
 ]
 
@@ -71,10 +83,11 @@ function Carousel() {
   }
 
   const slide = SLIDES[activeIndex]
+  const SlideIcon = slide.icon
 
   return (
     <section
-      className="relative rounded-2xl border border-line bg-ink-soft p-6 sm:p-8"
+      className="relative overflow-hidden rounded-2xl border border-line bg-ink-soft p-6 sm:p-10"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setHasFocus(true)}
@@ -82,28 +95,50 @@ function Carousel() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       aria-roledescription="carousel"
-      aria-label="Portfolio project notes"
+      aria-label="Highlights"
     >
-      <Layers className="h-7 w-7 text-cobalt" aria-hidden="true" />
+      {/* Soft glow behind the slide */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cobalt/20 blur-3xl"
+      />
 
-      <div aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true">
+      <div aria-live={isPlaying ? 'off' : 'polite'} aria-atomic="true" className="relative">
         <div
           key={activeIndex}
           role="group"
           aria-roledescription="slide"
           aria-label={`${activeIndex + 1} of ${SLIDES.length}`}
-          className="slide-enter mt-5 min-h-[9rem] sm:min-h-[7rem]"
+          className="slide-enter min-h-[15rem] sm:min-h-[12rem]"
         >
-          <p className="font-display text-lg leading-relaxed text-paper sm:text-xl">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt/15 text-cobalt-light">
+              <SlideIcon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <p className="text-sm">
+              <span className="block font-semibold text-paper">{slide.name}</span>
+              <span className="text-paper/60">{slide.role}</span>
+            </p>
+          </div>
+          <p className="mt-6 font-display text-xl leading-relaxed text-paper sm:text-2xl">
             {slide.quote}
           </p>
-          <p className="mt-4 text-sm text-paper/60">
-            <span className="font-medium text-sage">{slide.name}</span> — {slide.role}
-          </p>
+          {slide.link && (
+            <a
+              href={slide.link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cobalt-light transition-colors hover:text-paper"
+            >
+              {slide.link.label}
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">on GitHub (opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="relative mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-4">
         <div className="flex items-center gap-2">
           {SLIDES.map((item, index) => (
             <button

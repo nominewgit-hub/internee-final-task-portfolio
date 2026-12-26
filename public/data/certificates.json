@@ -1,0 +1,46 @@
+[
+  {
+    "id": "cisco-hardware",
+    "title": "Computer Hardware Basics",
+    "issuer": "Cisco Networking Academy",
+    "date": "Nov 2026",
+    "icon": "network"
+  },
+  {
+    "id": "genai-fraud",
+    "title": "Gen AI for Fraud Detection Analytics",
+    "issuer": "Edureka, Coursera",
+    "date": "Jul 2026",
+    "verify": "https://coursera.org/verify/WE4XFRPGAIGY",
+    "icon": "ai"
+  },
+  {
+    "id": "cisco-iot",
+    "title": "Introduction to IoT and Digital Transformation",
+    "issuer": "Cisco Networking Academy",
+    "date": "Apr 2026",
+    "icon": "network"
+  },
+  {
+    "id": "soft-skills",
+    "title": "Soft Skills Training",
+    "issuer": "OEC and ICMPD",
+    "date": "Apr 2026",
+    "icon": "people"
+  },
+  {
+    "id": "cisco-packet-tracer",
+    "title": "Getting Started with Cisco Packet Tracer",
+    "issuer": "Cisco Networking Academy",
+    "date": "Feb 2026",
+    "icon": "network"
+  },
+  {
+    "id": "google-prompting",
+    "title": "Google Prompting Essentials (four courses)",
+    "issuer": "Google, Coursera",
+    "date": "Feb 2026",
+    "verify": "https://coursera.org/verify/specialization/J8J9Q9ZK37ZL",
+    "icon": "spark"
+  }
+]

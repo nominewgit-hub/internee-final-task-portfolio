@@ -120,6 +120,30 @@ textarea:focus-visible,
   animation: shimmer 1.6s linear infinite;
 }
 
+/* Hero backdrop: faint grid that fades out from the top */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(245 241 232 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(245 241 232 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, black 25%, transparent 75%);
+}
+
+/* Gentle float for the hero badge */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
 /* Mobile nav drawer */
 @keyframes drawer-in {
   from {
